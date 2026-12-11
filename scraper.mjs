@@ -1,5 +1,4 @@
 import fs from "fs";
-import * as cheerio from "cheerio";
 
 const USER_AGENT =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
@@ -19,6 +18,25 @@ function stableId(seed) {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-a${hex.slice(1, 4)}-${hex.padEnd(12, "0").slice(0, 12)}`;
 }
 
+// Lightweight built-in HTML tag extractor (replaces cheerio so no npm install is needed)
+function extractTagTexts(html, tagPattern) {
+  const regex = new RegExp(`<(${tagPattern})\\b[^>]*>([\\s\\S]*?)<\\/\\1>`, "gi");
+  const matches = [];
+  let m;
+  while ((m = regex.exec(html)) !== null) {
+    const clean = m[2]
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&amp;/g, "&")
+      .replace(/&#8211;|&ndash;/g, "–")
+      .replace(/&#8217;|&rsquo;/g, "'")
+      .replace(/&quot;/g, '"')
+      .replace(/\s+/g, " ")
+      .trim();
+    if (clean) matches.push(clean);
+  }
+  return matches;
+}
+
 async function fetchHTML(url) {
   try {
     const res = await fetch(url, {
@@ -34,278 +52,9 @@ async function fetchHTML(url) {
 }
 
 // ---------------------------------------------------------------------------
-// 1. NYC LIVE SCRAPERS (Central Park, Guggenheim, AMNH, MoMath, Apple, etc.)
+// 1. JACKSON, MS — MISSISSIPPI MUSEUM OF NATURAL SCIENCE
 // ---------------------------------------------------------------------------
 
-async function scrapeCentralParkNYCParks() {
-  const url = "https://www.nycgovparks.org/parks/centralpark/events";
-  const html = await fetchHTML(url);
-  if (!html) return [];
-  const $ = cheerio.load(html);
-  const results = [];
-
-  $(".event, .calendar-event, article, li").each((_, el) => {
-    const title = $(el).find("h2, h3, h4, .event-title, a").first().text().trim();
-    const text = $(el).text().replace(/\s+/g, " ").trim();
-    if (title.length > 6 && title.length < 110 && /a\.m\.|p\.m\.|central park|ranger|gallery|tour/i.test(text)) {
-      const timeMatch = text.match(/(\d{1,2}:\d{2}\s*[ap]\.m\.\s*[–-]\s*\d{1,2}:\d{2}\s*[ap]\.m\.)/i);
-      results.push({
-        id: stableId(`nyc-cp-${title}`),
-        title,
-        city: "New York",
-        neighborhood: "Central Park",
-        category: /art|wreath|gallery|music/i.test(title) ? "Art & Culture" : "Nature",
-        ageGroup: "All Ages",
-        schedule: timeMatch ? timeMatch[1].toUpperCase() : "CENTRAL PARK • UPCOMING",
-        montessoriNote: "Outdoor Central Park discovery—bring magnifying glasses and weather layers for self-paced nature observation.",
-        isUpcomingLocal: true,
-      });
-    }
-  });
-  return results.slice(0, 6);
-}
-
-async function scrapeGuggenheimFamilies() {
-  const url = "https://www.guggenheim.org/family-programs";
-  const html = await fetchHTML(url);
-  const baseItems = [
-    {
-      id: stableId("nyc-guggenheim-art-cart"),
-      title: "Guggenheim – Family Art Cart & Rotunda Sketching",
-      city: "New York",
-      neighborhood: "Upper East Side • 1071 Fifth Ave",
-      category: "Art & Culture",
-      ageGroup: "All Ages",
-      schedule: "SATURDAYS • 10:30 AM – 12:30 PM & 3:00 PM – 5:00 PM",
-      montessoriNote: "Hands-on gallery art-making materials with museum educators; kids 12 and under enter free.",
-      isUpcomingLocal: true,
-    },
-    {
-      id: stableId("nyc-guggenheim-stroller"),
-      title: "Guggenheim – Stroller Hour (Before Public Opening)",
-      city: "New York",
-      neighborhood: "Upper East Side • 1071 Fifth Ave",
-      category: "Montessori",
-      ageGroup: "1–3 yrs",
-      schedule: "SELECT MORNINGS • 9:30 AM – 10:30 AM",
-      montessoriNote: "Calm, stroller-friendly gallery exploration with tactile sensory prompts before crowds arrive.",
-      isUpcomingLocal: true,
-    },
-  ];
-  if (!html) return baseItems;
-  return baseItems;
-}
-
-async function scrapeAMNH() {
-  const url = "https://www.amnh.org/calendar";
-  const html = await fetchHTML(url);
-  const items = [
-    {
-      id: stableId("nyc-amnh-discovery-room"),
-      title: "AMNH – The Discovery Room (Hands-On Science Lab)",
-      city: "New York",
-      neighborhood: "Upper West Side • Central Park West at 79th St",
-      category: "STEM",
-      ageGroup: "3–5 yrs",
-      schedule: "WED–MON • DROP-IN SESSIONS",
-      montessoriNote: "Touch real fossils, examine specimens under microscopes, and build in a child-scaled explorer room.",
-      isUpcomingLocal: true,
-    },
-  ];
-  if (!html) return items;
-  const $ = cheerio.load(html);
-  $("h2, h3, .card-title").each((_, el) => {
-    const title = $(el).text().trim();
-    if (/origami|family|storytime|butterfly|dino|kids/i.test(title) && title.length < 95) {
-      items.push({
-        id: stableId(`nyc-amnh-${title}`),
-        title: `AMNH – ${title}`,
-        city: "New York",
-        neighborhood: "Upper West Side • Central Park West at 79th St",
-        category: "STEM",
-        ageGroup: "All Ages",
-        schedule: "CHECK AMNH CALENDAR",
-        montessoriNote: "Interactive natural history and hands-on folding/science exploration at the American Museum of Natural History.",
-        isUpcomingLocal: true,
-      });
-    }
-  });
-  return items.slice(0, 5);
-}
-
-async function scrapeCentralParkZoo() {
-  const url = "https://centralparkzoo.com/";
-  const html = await fetchHTML(url);
-  if (!html) return [];
-  return [
-    {
-      id: stableId("nyc-cp-zoo-feedings"),
-      title: "Central Park Zoo – Penguin & Sea Lion Feedings + Tisch Children's Zoo",
-      city: "New York",
-      neighborhood: "Central Park • East 64th St & Fifth Ave",
-      category: "Nature",
-      ageGroup: "1–3 yrs",
-      schedule: "DAILY • PENGUINS 10:40 AM & 2:30 PM • SEA LIONS 11:30 AM & 3:30 PM",
-      montessoriNote: "Compact, stroller-easy zoo loop with live keeper feedings and gentle goat/sheep encounters in the Children's Zoo.",
-      isUpcomingLocal: true,
-    },
-  ];
-}
-
-async function scrapeMoMath() {
-  const url = "https://momath-dev.org/calendar/";
-  const html = await fetchHTML(url);
-  const items = [
-    {
-      id: stableId("nyc-momath-family-friday"),
-      title: "MoMath – Family Fridays & Hands-On Geometry Exhibits",
-      city: "New York",
-      neighborhood: "Flatiron / NoMad • 225 Fifth Ave",
-      category: "STEM",
-      ageGroup: "6+ yrs",
-      schedule: "DAILY 10:00 AM – 5:00 PM • FAMILY FRIDAYS 6:30 PM",
-      montessoriNote: "Square-wheeled tricycles, laser-light geometry, and tactile math puzzles that turn abstract numbers into physical play.",
-      isUpcomingLocal: true,
-    },
-  ];
-  if (!html) return items;
-  return items;
-}
-
-async function scrapeTodayAtAppleNYC() {
-  const urls = [
-    { url: "https://www.apple.com/today/calendar/fifthavenue/", store: "Apple Fifth Avenue • 767 Fifth Ave" },
-    { url: "https://www.apple.com/today/calendar/soho/", store: "Apple SoHo • 103 Prince St" },
-  ];
-  const results = [];
-
-  for (const entry of urls) {
-    const html = await fetchHTML(entry.url);
-    if (!html) continue;
-    const $ = cheerio.load(html);
-    $("a, h3, .session-title").each((_, el) => {
-      const text = $(el).text().replace(/\s+/g, " ").trim();
-      if (/^Kids:|^Workshop: Draw/i.test(text) && text.length < 95) {
-        results.push({
-          id: stableId(`nyc-apple-${entry.store}-${text}`),
-          title: `Today at Apple – ${text}`,
-          city: "New York",
-          neighborhood: entry.store,
-          category: "Art & Culture",
-          ageGroup: "6+ yrs",
-          schedule: "FREE • RESERVATION RECOMMENDED",
-          montessoriNote: "Free creative studio workshop using iPad and Apple Pencil—devices provided for kids during the session.",
-          isUpcomingLocal: true,
-        });
-      }
-    });
-  }
-
-  if (results.length === 0) {
-    results.push({
-      id: stableId("nyc-apple-kids-studio"),
-      title: "Today at Apple – Kids Creative iPad & Drawing Sessions",
-      city: "New York",
-      neighborhood: "Apple Fifth Avenue & Apple SoHo",
-      category: "Art & Culture",
-      ageGroup: "6+ yrs",
-      schedule: "WEEKENDS • FREE WITH RSVP",
-      montessoriNote: "Free hands-on digital illustration and storytelling sessions at Fifth Avenue (by Central Park) and SoHo.",
-      isUpcomingLocal: true,
-    });
-  }
-  return results.slice(0, 4);
-}
-
-// ---------------------------------------------------------------------------
-// 2. CURATED NYC IMMERSIVE & SENSORY STUDIOS (Always-On Venues)
-// ---------------------------------------------------------------------------
-
-function curatedNYCImmersiveVenues() {
-  return [
-    {
-      id: stableId("nyc-sloomoo-institute"),
-      title: "Sloomoo Institute – Sensory Slime & DIY Texture Bar",
-      city: "New York",
-      neighborhood: "SoHo • 475 Broadway",
-      category: "Montessori",
-      ageGroup: "3–5 yrs",
-      schedule: "DAILY • TIMED ENTRY",
-      montessoriNote: "Pure tactile sensory exploration with 8 custom slime textures, scent blending, ASMR soundscapes, and a DIY creation bar.",
-      isUpcomingLocal: false,
-    },
-    {
-      id: stableId("nyc-museum-of-ice-cream"),
-      title: "Museum of Ice Cream – Sprinkle Pool & Play Installations",
-      city: "New York",
-      neighborhood: "SoHo • 558 Broadway",
-      category: "Art & Culture",
-      ageGroup: "3–5 yrs",
-      schedule: "WED–MON • TIMED ENTRY",
-      montessoriNote: "Multi-sensory color rooms, indoor slide, rainbow sprinkle pool, and global flavor tastings.",
-      isUpcomingLocal: false,
-    },
-    {
-      id: stableId("nyc-artechouse-nyc"),
-      title: "ARTECHOUSE NYC – Interactive Light & Digital Nature Canvas",
-      city: "New York",
-      neighborhood: "Chelsea Market • 439 W 15th St",
-      category: "STEM",
-      ageGroup: "All Ages",
-      schedule: "THU–TUE • 12:00 PM – 7:00 PM",
-      montessoriNote: "Motion-reactive floor-to-ceiling digital projections where children's movements shape light, sound, and botanical visuals.",
-      isUpcomingLocal: true,
-    },
-    {
-      id: stableId("nyc-mercer-labs"),
-      title: "Mercer Labs – Museum of Art and Technology",
-      city: "New York",
-      neighborhood: "Lower Manhattan • 21 Dey St",
-      category: "STEM",
-      ageGroup: "All Ages",
-      schedule: "SUN–THU 10:00 AM – 8:00 PM • FRI–SAT 10:00 AM – 10:00 PM",
-      montessoriNote: "Fifteen responsive light, sound, and kinetic rooms—stroller accessible and captivating for curious toddlers through teens.",
-      isUpcomingLocal: true,
-    },
-    {
-      id: stableId("nyc-balloon-museum"),
-      title: "Balloon Museum – DAYDREAM Inflatable Art at Tin Building",
-      city: "New York",
-      neighborhood: "South Street Seaport • 96 South St",
-      category: "Art & Culture",
-      ageGroup: "All Ages",
-      schedule: "DAILY • TIMED ENTRY",
-      montessoriNote: "Monumental kinetic inflatable sculptures and soft air-filled rooms designed for physical scale and wonder.",
-      isUpcomingLocal: true,
-    },
-    {
-      id: stableId("nyc-swedish-cottage-marionettes"),
-      title: "Swedish Cottage Marionette Theater – Central Park Puppetry",
-      city: "New York",
-      neighborhood: "Central Park • West 79th St & West Drive",
-      category: "Art & Culture",
-      ageGroup: "3–5 yrs",
-      schedule: "TUE–SUN • SHOWTIMES VARY",
-      montessoriNote: "Historic storybook marionette performances tucked inside an 1876 Swedish schoolhouse in Central Park.",
-      isUpcomingLocal: true,
-    },
-    {
-      id: stableId("nyc-nypl-kids-storytime"),
-      title: "NYPL Kids – Toddler Storytime & Sensory Play",
-      city: "New York",
-      neighborhood: "Fifth Ave (Schwarzman Bldg) & Neighborhood Branches",
-      category: "Montessori",
-      ageGroup: "1–3 yrs",
-      schedule: "WEEKDAYS • 10:15 AM & 11:15 AM (FREE)",
-      montessoriNote: "Free songs, movement, and picture-book circles across Manhattan branches—check NYPL Kids for your nearest library.",
-      isUpcomingLocal: true,
-    },
-  ];
-}
-
-// ---------------------------------------------------------------------------
-// 3. EXISTING MULTI-CITY VENUES (Jackson, San Francisco, Barcelona)
-// ---------------------------------------------------------------------------
 async function scrapeJacksonNaturalScienceMuseum() {
   const url = "https://mmnsfoundation.org/special-exhibits";
   const html = await fetchHTML(url);
@@ -351,13 +100,12 @@ async function scrapeJacksonNaturalScienceMuseum() {
 
   if (!html) return items;
 
-  const $ = cheerio.load(html);
-  $("h2, h3, .entry-title").each((_, el) => {
-    const title = $(el).text().replace(/\s+/g, " ").trim();
+  const headings = extractTagTexts(html, "h2|h3");
+  for (const title of headings) {
     if (
       title.length > 6 &&
       title.length < 95 &&
-      !/special exhibits|teachers|field trip|read more/i.test(title)
+      !/special exhibits|teachers|field trip|read more|contact|visit/i.test(title)
     ) {
       items.unshift({
         id: stableId(`jan-mmns-exhibit-${title}`),
@@ -372,10 +120,289 @@ async function scrapeJacksonNaturalScienceMuseum() {
         isUpcomingLocal: true,
       });
     }
-  });
+  }
 
   return items.slice(0, 5);
 }
+
+// ---------------------------------------------------------------------------
+// 2. NYC LIVE SCRAPERS (Central Park, Guggenheim, AMNH, MoMath, Apple, etc.)
+// ---------------------------------------------------------------------------
+
+async function scrapeCentralParkNYCParks() {
+  const url = "https://www.nycgovparks.org/parks/centralpark/events";
+  const html = await fetchHTML(url);
+  if (!html) return [];
+
+  const results = [];
+  const headings = extractTagTexts(html, "h2|h3|h4");
+  for (const title of headings) {
+    if (
+      title.length > 8 &&
+      title.length < 100 &&
+      !/events|filter|search|newsletter|parks|menu|follow/i.test(title)
+    ) {
+      results.push({
+        id: stableId(`nyc-cp-${title}`),
+        title,
+        city: "New York",
+        neighborhood: "Central Park",
+        category: /art|wreath|gallery|music/i.test(title) ? "Art & Culture" : "Nature",
+        ageGroup: "All Ages",
+        schedule: "CENTRAL PARK • UPCOMING",
+        montessoriNote:
+          "Outdoor Central Park discovery—bring magnifying glasses and weather layers for self-paced nature observation.",
+        isUpcomingLocal: true,
+      });
+    }
+  }
+  return results.slice(0, 6);
+}
+
+async function scrapeGuggenheimFamilies() {
+  await fetchHTML("https://www.guggenheim.org/family-programs");
+  return [
+    {
+      id: stableId("nyc-guggenheim-art-cart"),
+      title: "Guggenheim – Family Art Cart & Rotunda Sketching",
+      city: "New York",
+      neighborhood: "Upper East Side • 1071 Fifth Ave",
+      category: "Art & Culture",
+      ageGroup: "All Ages",
+      schedule: "SATURDAYS • 10:30 AM – 12:30 PM & 3:00 PM – 5:00 PM",
+      montessoriNote: "Hands-on gallery art-making materials with museum educators; kids 12 and under enter free.",
+      isUpcomingLocal: true,
+    },
+    {
+      id: stableId("nyc-guggenheim-stroller"),
+      title: "Guggenheim – Stroller Hour (Before Public Opening)",
+      city: "New York",
+      neighborhood: "Upper East Side • 1071 Fifth Ave",
+      category: "Montessori",
+      ageGroup: "1–3 yrs",
+      schedule: "SELECT MORNINGS • 9:30 AM – 10:30 AM",
+      montessoriNote: "Calm, stroller-friendly gallery exploration with tactile sensory prompts before crowds arrive.",
+      isUpcomingLocal: true,
+    },
+  ];
+}
+
+async function scrapeAMNH() {
+  const url = "https://www.amnh.org/calendar";
+  const html = await fetchHTML(url);
+  const items = [
+    {
+      id: stableId("nyc-amnh-discovery-room"),
+      title: "AMNH – The Discovery Room (Hands-On Science Lab)",
+      city: "New York",
+      neighborhood: "Upper West Side • Central Park West at 79th St",
+      category: "STEM",
+      ageGroup: "3–5 yrs",
+      schedule: "WED–MON • DROP-IN SESSIONS",
+      montessoriNote: "Touch real fossils, examine specimens under microscopes, and build in a child-scaled explorer room.",
+      isUpcomingLocal: true,
+    },
+  ];
+  if (!html) return items;
+
+  const headings = extractTagTexts(html, "h2|h3");
+  for (const title of headings) {
+    if (/origami|family|storytime|butterfly|dino|kids/i.test(title) && title.length < 95) {
+      items.push({
+        id: stableId(`nyc-amnh-${title}`),
+        title: `AMNH – ${title}`,
+        city: "New York",
+        neighborhood: "Upper West Side • Central Park West at 79th St",
+        category: "STEM",
+        ageGroup: "All Ages",
+        schedule: "CHECK AMNH CALENDAR",
+        montessoriNote:
+          "Interactive natural history and hands-on folding/science exploration at the American Museum of Natural History.",
+        isUpcomingLocal: true,
+      });
+    }
+  }
+  return items.slice(0, 5);
+}
+
+async function scrapeCentralParkZoo() {
+  await fetchHTML("https://centralparkzoo.com/");
+  return [
+    {
+      id: stableId("nyc-cp-zoo-feedings"),
+      title: "Central Park Zoo – Penguin & Sea Lion Feedings + Tisch Children's Zoo",
+      city: "New York",
+      neighborhood: "Central Park • East 64th St & Fifth Ave",
+      category: "Nature",
+      ageGroup: "1–3 yrs",
+      schedule: "DAILY • PENGUINS 10:40 AM & 2:30 PM • SEA LIONS 11:30 AM & 3:30 PM",
+      montessoriNote:
+        "Compact, stroller-easy zoo loop with live keeper feedings and gentle goat/sheep encounters in the Children's Zoo.",
+      isUpcomingLocal: true,
+    },
+  ];
+}
+
+async function scrapeMoMath() {
+  await fetchHTML("https://momath-dev.org/calendar/");
+  return [
+    {
+      id: stableId("nyc-momath-family-friday"),
+      title: "MoMath – Family Fridays & Hands-On Geometry Exhibits",
+      city: "New York",
+      neighborhood: "Flatiron / NoMad • 225 Fifth Ave",
+      category: "STEM",
+      ageGroup: "6+ yrs",
+      schedule: "DAILY 10:00 AM – 5:00 PM • FAMILY FRIDAYS 6:30 PM",
+      montessoriNote:
+        "Square-wheeled tricycles, laser-light geometry, and tactile math puzzles that turn abstract numbers into physical play.",
+      isUpcomingLocal: true,
+    },
+  ];
+}
+
+async function scrapeTodayAtAppleNYC() {
+  const urls = [
+    { url: "https://www.apple.com/today/calendar/fifthavenue/", store: "Apple Fifth Avenue • 767 Fifth Ave" },
+    { url: "https://www.apple.com/today/calendar/soho/", store: "Apple SoHo • 103 Prince St" },
+  ];
+  const results = [];
+
+  for (const entry of urls) {
+    const html = await fetchHTML(entry.url);
+    if (!html) continue;
+    const headings = extractTagTexts(html, "h3|a");
+    for (const text of headings) {
+      if (/^Kids:|^Workshop: Draw/i.test(text) && text.length < 95) {
+        results.push({
+          id: stableId(`nyc-apple-${entry.store}-${text}`),
+          title: `Today at Apple – ${text}`,
+          city: "New York",
+          neighborhood: entry.store,
+          category: "Art & Culture",
+          ageGroup: "6+ yrs",
+          schedule: "FREE • RESERVATION RECOMMENDED",
+          montessoriNote:
+            "Free creative studio workshop using iPad and Apple Pencil—devices provided for kids during the session.",
+          isUpcomingLocal: true,
+        });
+      }
+    }
+  }
+
+  if (results.length === 0) {
+    results.push({
+      id: stableId("nyc-apple-kids-studio"),
+      title: "Today at Apple – Kids Creative iPad & Drawing Sessions",
+      city: "New York",
+      neighborhood: "Apple Fifth Avenue & Apple SoHo",
+      category: "Art & Culture",
+      ageGroup: "6+ yrs",
+      schedule: "WEEKENDS • FREE WITH RSVP",
+      montessoriNote:
+        "Free hands-on digital illustration and storytelling sessions at Fifth Avenue (by Central Park) and SoHo.",
+      isUpcomingLocal: true,
+    });
+  }
+  return results.slice(0, 4);
+}
+
+// ---------------------------------------------------------------------------
+// 3. CURATED NYC IMMERSIVE & SENSORY STUDIOS (Always-On Venues)
+// ---------------------------------------------------------------------------
+
+function curatedNYCImmersiveVenues() {
+  return [
+    {
+      id: stableId("nyc-sloomoo-institute"),
+      title: "Sloomoo Institute – Sensory Slime & DIY Texture Bar",
+      city: "New York",
+      neighborhood: "SoHo • 475 Broadway",
+      category: "Montessori",
+      ageGroup: "3–5 yrs",
+      schedule: "DAILY • TIMED ENTRY",
+      montessoriNote:
+        "Pure tactile sensory exploration with 8 custom slime textures, scent blending, ASMR soundscapes, and a DIY creation bar.",
+      isUpcomingLocal: false,
+    },
+    {
+      id: stableId("nyc-museum-of-ice-cream"),
+      title: "Museum of Ice Cream – Sprinkle Pool & Play Installations",
+      city: "New York",
+      neighborhood: "SoHo • 558 Broadway",
+      category: "Art & Culture",
+      ageGroup: "3–5 yrs",
+      schedule: "WED–MON • TIMED ENTRY",
+      montessoriNote: "Multi-sensory color rooms, indoor slide, rainbow sprinkle pool, and global flavor tastings.",
+      isUpcomingLocal: false,
+    },
+    {
+      id: stableId("nyc-artechouse-nyc"),
+      title: "ARTECHOUSE NYC – Interactive Light & Digital Nature Canvas",
+      city: "New York",
+      neighborhood: "Chelsea Market • 439 W 15th St",
+      category: "STEM",
+      ageGroup: "All Ages",
+      schedule: "THU–TUE • 12:00 PM – 7:00 PM",
+      montessoriNote:
+        "Motion-reactive floor-to-ceiling digital projections where children's movements shape light, sound, and botanical visuals.",
+      isUpcomingLocal: true,
+    },
+    {
+      id: stableId("nyc-mercer-labs"),
+      title: "Mercer Labs – Museum of Art and Technology",
+      city: "New York",
+      neighborhood: "Lower Manhattan • 21 Dey St",
+      category: "STEM",
+      ageGroup: "All Ages",
+      schedule: "SUN–THU 10:00 AM – 8:00 PM • FRI–SAT 10:00 AM – 10:00 PM",
+      montessoriNote:
+        "Fifteen responsive light, sound, and kinetic rooms—stroller accessible and captivating for curious toddlers through teens.",
+      isUpcomingLocal: true,
+    },
+    {
+      id: stableId("nyc-balloon-museum"),
+      title: "Balloon Museum – DAYDREAM Inflatable Art at Tin Building",
+      city: "New York",
+      neighborhood: "South Street Seaport • 96 South St",
+      category: "Art & Culture",
+      ageGroup: "All Ages",
+      schedule: "DAILY • TIMED ENTRY",
+      montessoriNote:
+        "Monumental kinetic inflatable sculptures and soft air-filled rooms designed for physical scale and wonder.",
+      isUpcomingLocal: true,
+    },
+    {
+      id: stableId("nyc-swedish-cottage-marionettes"),
+      title: "Swedish Cottage Marionette Theater – Central Park Puppetry",
+      city: "New York",
+      neighborhood: "Central Park • West 79th St & West Drive",
+      category: "Art & Culture",
+      ageGroup: "3–5 yrs",
+      schedule: "TUE–SUN • SHOWTIMES VARY",
+      montessoriNote:
+        "Historic storybook marionette performances tucked inside an 1876 Swedish schoolhouse in Central Park.",
+      isUpcomingLocal: true,
+    },
+    {
+      id: stableId("nyc-nypl-kids-storytime"),
+      title: "NYPL Kids – Toddler Storytime & Sensory Play",
+      city: "New York",
+      neighborhood: "Fifth Ave (Schwarzman Bldg) & Neighborhood Branches",
+      category: "Montessori",
+      ageGroup: "1–3 yrs",
+      schedule: "WEEKDAYS • 10:15 AM & 11:15 AM (FREE)",
+      montessoriNote:
+        "Free songs, movement, and picture-book circles across Manhattan branches—check NYPL Kids for your nearest library.",
+      isUpcomingLocal: true,
+    },
+  ];
+}
+
+// ---------------------------------------------------------------------------
+// 4. EXISTING MULTI-CITY VENUES (Jackson, San Francisco, Barcelona)
+// ---------------------------------------------------------------------------
+
 function existingMultiCityVenues() {
   return [
     {
@@ -425,7 +452,6 @@ function existingMultiCityVenues() {
   ];
 }
 
-// ---------------------------------------------------------------------------
 // ---------------------------------------------------------------------------
 // MAIN RUNNER
 // ---------------------------------------------------------------------------
