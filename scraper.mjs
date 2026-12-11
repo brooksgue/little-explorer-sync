@@ -8,12 +8,31 @@ const PRIVATE_KEY = process.env.CLOUDKIT_PRIVATE_KEY;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
 const SOURCES = [
+  // Jackson, MS (JAN)
   { city: "Jackson, MS", spot: "Belhaven Town Center", url: "https://www.belhaventowncenter.com" },
   { city: "Jackson, MS", spot: "MS Ag Museum", url: "https://www.msagmuseum.org/events/" },
   { city: "Jackson, MS", spot: "MS Children's Museum", url: "https://mschildrensmuseum.org/events/" },
+  { city: "Jackson, MS", spot: "MS Museum of Natural Science", url: "https://www.mdwfp.com/museum/calendar" },
+  { city: "Jackson, MS", spot: "Mississippi Museum of Art", url: "https://www.msmuseumart.org/events/" },
+
+  // San Francisco (SFO)
   { city: "San Francisco", spot: "Exploratorium", url: "https://www.exploratorium.edu/visit/calendar" },
+  { city: "San Francisco", spot: "Bay Area Discovery Museum", url: "https://bayareadiscoverymuseum.org/events/" },
+  { city: "San Francisco", spot: "Presidio Tunnel Tops", url: "https://presidio.gov/explore/events" },
+  { city: "San Francisco", spot: "California Academy of Sciences", url: "https://www.calacademy.org/daily-calendar-view" },
+
+  // Barcelona (BCN)
   { city: "Barcelona", spot: "Fundació Joan Miró", url: "https://www.fmirobcn.org/en/activities/families/" },
-  { city: "New York", spot: "Children's Museum of Manhattan", url: "https://cmom.org/visit/calendar/" }
+  { city: "Barcelona", spot: "CosmoCaixa", url: "https://cosmocaixa.org/en/activities" },
+  { city: "Barcelona", spot: "Museu Picasso Barcelona", url: "https://museupicassobcn.cat/en/whats-on/activities" },
+  { city: "Barcelona", spot: "CCCB Family & Cultural Activities", url: "https://www.cccb.org/en/activities" },
+  { city: "Barcelona", spot: "MNAC (Museu Nacional d'Art de Catalunya)", url: "https://www.museunacional.cat/en/activities" },
+
+  // New York (NYC)
+  { city: "New York", spot: "Children's Museum of Manhattan", url: "https://cmom.org/visit/calendar/" },
+  { city: "New York", spot: "Brooklyn Botanic Garden", url: "https://www.bbg.org/visit/family_programs" },
+  { city: "New York", spot: "MoMA Family Programs", url: "https://www.moma.org/calendar/?happening_filter=For+families" },
+  { city: "New York", spot: "American Museum of Natural History", url: "https://www.amnh.org/calendar" }
 ];
 
 async function extractEventsWithGemini(source, rawHtml) {
