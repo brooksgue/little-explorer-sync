@@ -372,5 +372,137 @@
     "schedule": "DAILY • 10:00 AM – DUSK (FREE)",
     "montessoriNote": "Quiet tiled staircases, trickling water channels, and orange trees away from city traffic.",
     "isUpcomingLocal": false
+  },
+  {
+    "id": "20577a5b-29ab-4691-a057-20577a5b29ab",
+    "title": "Please Touch Museum – River Adventures & Roadside Attractions",
+    "city": "Philadelphia",
+    "neighborhood": "Fairmount Park • 4231 Avenue of the Republic",
+    "category": "Montessori",
+    "ageGroup": "1–3 yrs",
+    "schedule": "WED–MON • 9:00 AM – 4:30 PM",
+    "montessoriNote": "Two full floors of child-scaled water locks, SEPTA transit play, and tactile Montessori discovery rooms.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "d9788507-744c-43e3-a978-d9788507744c",
+    "title": "The Franklin Institute – Giant Heart & KidScience",
+    "city": "Philadelphia",
+    "neighborhood": "Logan Square • 222 N 20th St",
+    "category": "STEM",
+    "ageGroup": "3–5 yrs",
+    "schedule": "DAILY • 9:30 AM – 5:00 PM",
+    "montessoriNote": "Hands-on physics levers, light and shadow tables, and the iconic walkthrough human heart.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "1deed210-9f3a-4fc6-adee-1deed2109f3a",
+    "title": "Academy of Natural Sciences – Outside In & Dinosaur Hall",
+    "city": "Philadelphia",
+    "neighborhood": "Logan Square • 1900 Benjamin Franklin Pkwy",
+    "category": "Nature",
+    "ageGroup": "3–5 yrs",
+    "schedule": "WED–SUN • 10:00 AM – 5:00 PM",
+    "montessoriNote": "Touch real fossil casts, dig in the indoor sand pit, and meet live turtles and insects in Outside In.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "c56ce187-b821-4c25-a56c-c56ce187b821",
+    "title": "Smith Memorial Playground & Playhouse – Ann Newman Giant Wooden Slide",
+    "city": "Philadelphia",
+    "neighborhood": "East Fairmount Park • 3500 Reservoir Dr",
+    "category": "Nature",
+    "ageGroup": "All Ages",
+    "schedule": "TUE–SUN • 10:00 AM – 4:00 PM (FREE)",
+    "montessoriNote": "6.5 acres of fenced nature play, a century-old 60-foot wooden slide, and a toddler playhouse village.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "befe4f20-11a5-465e-aefe-befe4f2011a5",
+    "title": "Philadelphia Museum of Art – Family Art Studio & Pay-What-You-Wish Sunday",
+    "city": "Philadelphia",
+    "neighborhood": "Fairmount • 2600 Benjamin Franklin Pkwy",
+    "category": "Art & Culture",
+    "ageGroup": "All Ages",
+    "schedule": "FIRST SUNDAYS • 10:00 AM – 3:00 PM",
+    "montessoriNote": "Drop-in tactile sculpture and printmaking workshops; kids 18 and under always enter free.",
+    "isUpcomingLocal": true
+  },
+  {
+    "id": "23b5c486-ac4c-4958-a3b5-23b5c486ac4c",
+    "title": "Morris Arboretum – Out on a Limb Canopy Walk & Garden Railway",
+    "city": "Philadelphia",
+    "neighborhood": "Chestnut Hill • 100 E Northwestern Ave",
+    "category": "Nature",
+    "ageGroup": "All Ages",
+    "schedule": "DAILY • 10:00 AM – 4:00 PM",
+    "montessoriNote": "Walk 50 feet up in the tree canopy on netted bird-nest platforms and watch miniature trains wind through stone bridges.",
+    "isUpcomingLocal": true
+  },
+  {
+    "id": "6c41c24d-063d-49cb-ac41-6c41c24d063d",
+    "title": "Discovery Gateway Children's Museum – Water Play & Kid's Eye View",
+    "city": "Salt Lake City",
+    "neighborhood": "The Gateway • 444 W 100 S",
+    "category": "Montessori",
+    "ageGroup": "1–3 yrs",
+    "schedule": "MON–SAT • 10:00 AM – 6:00 PM",
+    "montessoriNote": "Tactile water vortex tables, real Life Flight helicopter cockpit, and a miniature farmers market for toddlers.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "c2874b73-6549-4a2b-a287-c2874b736549",
+    "title": "Natural History Museum of Utah – Past Worlds & Canyon",
+    "city": "Salt Lake City",
+    "neighborhood": "Foothills / U of U • 301 Wakara Way",
+    "category": "STEM",
+    "ageGroup": "3–5 yrs",
+    "schedule": "DAILY • 10:00 AM – 5:00 PM (WED UNTIL 9:00 PM)",
+    "montessoriNote": "World-class Utah dinosaur skeletons, interactive erosion sand tables, and sweeping Bonneville views.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "3f0e48d0-8e1d-43e5-af0e-3f0e48d08e1d",
+    "title": "Red Butte Garden – Children's Garden & Fragrance Walk",
+    "city": "Salt Lake City",
+    "neighborhood": "Foothills • 300 Wakara Way",
+    "category": "Nature",
+    "ageGroup": "All Ages",
+    "schedule": "DAILY • 9:00 AM – 5:00 PM",
+    "montessoriNote": "Sensory herb beds, meandering foothill streams, and shaded stone paths tailored for curious young walkers.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "dc1e557a-30da-44d1-ac1e-dc1e557a30da",
+    "title": "Tracy Aviary & Botanical Gardens – Liberty Park Bird Sanctuary",
+    "city": "Salt Lake City",
+    "neighborhood": "Liberty Park • 589 E 1300 S",
+    "category": "Nature",
+    "ageGroup": "1–3 yrs",
+    "schedule": "DAILY • 9:00 AM – 5:00 PM",
+    "montessoriNote": "Stroller-friendly shaded paths, pelicans, owls, and daily keeper feedings inside historic Liberty Park.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "58ba51e4-6c11-4c36-a8ba-58ba51e46c11",
+    "title": "Loveland Living Planet Aquarium – Penguin Encounter & Cloud Forest",
+    "city": "Salt Lake City",
+    "neighborhood": "Draper / South Valley • 12033 Lone Peak Pkwy",
+    "category": "Nature",
+    "ageGroup": "All Ages",
+    "schedule": "DAILY • 10:00 AM – 6:00 PM",
+    "montessoriNote": "Walk-through shark tunnel, Gentoo penguins, and a misty South American rainforest habitat.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "4696b0b9-f9ec-4e54-a696-4696b0b9f9ec",
+    "title": "Wheeler Historic Farm – Morning Milking & Woods Trail",
+    "city": "Salt Lake City",
+    "neighborhood": "Murray / Holladay • 6351 S 900 E",
+    "category": "Montessori",
+    "ageGroup": "1–3 yrs",
+    "schedule": "DAILY • DAWN – DUSK (FREE GROUNDS)",
+    "montessoriNote": "Real working farm where children can greet draft horses, chickens, and sheep along quiet wooded creek trails.",
+    "isUpcomingLocal": true
   }
 ]
