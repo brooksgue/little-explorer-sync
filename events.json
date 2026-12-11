@@ -231,6 +231,72 @@
     "isUpcomingLocal": false
   },
   {
+    "id": "94548aa7-0332-401b-a454-94548aa70332",
+    "title": "California Academy of Sciences – Curiosity Grove & Aquarium",
+    "city": "San Francisco",
+    "neighborhood": "Golden Gate Park • 55 Music Concourse Dr",
+    "category": "Nature",
+    "ageGroup": "All Ages",
+    "schedule": "MON–SAT 9:30 AM – 5:00 PM • SUN 11:00 AM – 5:00 PM",
+    "montessoriNote": "Early-childhood forest playroom, living rainforest dome, and Philippine Coral Reef aquarium.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "ac16ce2f-9b84-4ff7-ac16-ac16ce2f9b84",
+    "title": "Bay Area Discovery Museum – Lookout Cove & Tot Spot",
+    "city": "San Francisco",
+    "neighborhood": "Fort Baker / Golden Gate • 557 McReynolds Rd",
+    "category": "Montessori",
+    "ageGroup": "1–3 yrs",
+    "schedule": "WED–SUN • 9:00 AM – 4:00 PM",
+    "montessoriNote": "Driftwood forts, tidepool water channels, and a dedicated sensory room for toddlers.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "fe021d92-25db-450a-ae02-fe021d9225db",
+    "title": "Children's Creativity Museum – Clay Studio & Carousel",
+    "city": "San Francisco",
+    "neighborhood": "Yerba Buena Gardens • 221 4th St",
+    "category": "Art & Culture",
+    "ageGroup": "3–5 yrs",
+    "schedule": "THU–SUN • 10:00 AM – 4:00 PM",
+    "montessoriNote": "Hands-on clay sculpting, stop-motion storytelling, and historic LeRoy King Carousel.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "c571e2fa-4c06-4c7b-a571-c571e2fa4c06",
+    "title": "SF Botanical Garden – Children's Garden & Redwood Grove",
+    "city": "San Francisco",
+    "neighborhood": "Golden Gate Park • 1199 9th Ave",
+    "category": "Nature",
+    "ageGroup": "All Ages",
+    "schedule": "DAILY • 7:30 AM – 6:00 PM",
+    "montessoriNote": "Touch-and-smell herb beds, towering coastal redwoods, and quiet shaded paths.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "0d6b41c0-1854-47b3-ad6b-0d6b41c01854",
+    "title": "Randall Museum – Live Animal Room & Toddler Treehouse",
+    "city": "San Francisco",
+    "neighborhood": "Corona Heights • 199 Museum Way",
+    "category": "Nature",
+    "ageGroup": "1–3 yrs",
+    "schedule": "TUE–SAT • 10:00 AM – 5:00 PM (FREE)",
+    "montessoriNote": "Free neighborhood nature museum with rescued California owls, turtles, and a wooden toddler treehouse.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "356051b4-a3dd-44fb-a560-356051b4a3dd",
+    "title": "Presidio Tunnel Tops – Outpost Nature Play",
+    "city": "San Francisco",
+    "neighborhood": "Presidio • 210 Lincoln Blvd",
+    "category": "Nature",
+    "ageGroup": "3–5 yrs",
+    "schedule": "DAILY • SUNRISE – SUNSET (FREE)",
+    "montessoriNote": "Fallen eucalyptus logs, boulders, and sand channels built for gross motor balance.",
+    "isUpcomingLocal": false
+  },
+  {
     "id": "492dc74e-d133-4e78-a92d-492dc74ed133",
     "title": "CosmoCaixa – Clik & Flash Children's Science Lab",
     "city": "Barcelona",
@@ -239,6 +305,72 @@
     "ageGroup": "3–5 yrs",
     "schedule": "DAILY • 10:00 AM – 8:00 PM",
     "montessoriNote": "Tactile water-flow tables, mirrors, and the indoor flooded Amazon rainforest.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "5a2a03a6-16fa-43eb-aa2a-5a2a03a616fa",
+    "title": "Museu de Ciències Naturals (Museu Blau) – Niu de Ciència",
+    "city": "Barcelona",
+    "neighborhood": "Parc del Fòrum • Plaça Leonardo da Vinci 4",
+    "category": "Montessori",
+    "ageGroup": "1–3 yrs",
+    "schedule": "TUE–SUN • TIMED SESSIONS (AGES 0–6)",
+    "montessoriNote": "Montessori-inspired 'Science Nest' lab where toddlers examine real shells, feathers, nests, and light tables.",
+    "isUpcomingLocal": true
+  },
+  {
+    "id": "b888e90c-de46-4ec2-a888-b888e90cde46",
+    "title": "Fundació Joan Miró – Espai Taller Family Workshops",
+    "city": "Barcelona",
+    "neighborhood": "Montjuïc • Parc de Montjuïc",
+    "category": "Art & Culture",
+    "ageGroup": "3–5 yrs",
+    "schedule": "WEEKENDS • 11:00 AM",
+    "montessoriNote": "Primary colors, organic Catalan forms, and open studio exploration inspired by Miró.",
+    "isUpcomingLocal": true
+  },
+  {
+    "id": "b7db239b-e4f5-41b9-a7db-b7db239be4f5",
+    "title": "Parc de la Ciutadella – Ludoteca & Rowboats",
+    "city": "Barcelona",
+    "neighborhood": "El Born / Ciutat Vella • Passeig de Picasso 21",
+    "category": "Montessori",
+    "ageGroup": "1–3 yrs",
+    "schedule": "MON–SAT • 10:30 AM – 1:30 PM",
+    "montessoriNote": "Wooden Montessori-aligned play structures in the open-air Glorieta pavilion plus lake rowboats.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "7d49ead2-76ff-4b75-ad49-7d49ead276ff",
+    "title": "Museu Marítim – Royal Shipyards & Family Discovery Trail",
+    "city": "Barcelona",
+    "neighborhood": "El Raval / Waterfront • Av. de les Drassanes",
+    "category": "Art & Culture",
+    "ageGroup": "All Ages",
+    "schedule": "DAILY • 10:00 AM – 8:00 PM (FREE SUN AFTER 3 PM)",
+    "montessoriNote": "Monumental medieval stone shipyards with full-scale wooden galleys, knot-tying, and maritime maps.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "2ec9dd14-9d78-4d4a-aec9-2ec9dd149d78",
+    "title": "Parc del Laberint d'Horta – Cypress Hedge Maze & Gardens",
+    "city": "Barcelona",
+    "neighborhood": "Horta-Guinardó • Passeig dels Castanyers 1",
+    "category": "Nature",
+    "ageGroup": "3–5 yrs",
+    "schedule": "DAILY • 10:00 AM – DUSK (FREE WED & SUN)",
+    "montessoriNote": "Historic cypress hedge labyrinth and terraced waterfalls—a living spatial-reasoning adventure.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "e2496344-5d8e-463f-a249-e24963445d8e",
+    "title": "Jardins de Laribal – Ceramic Fountains & Shaded Terraces",
+    "city": "Barcelona",
+    "neighborhood": "Montjuïc • Passeig de Santa Madrona",
+    "category": "Nature",
+    "ageGroup": "All Ages",
+    "schedule": "DAILY • 10:00 AM – DUSK (FREE)",
+    "montessoriNote": "Quiet tiled staircases, trickling water channels, and orange trees away from city traffic.",
     "isUpcomingLocal": false
   }
 ]
