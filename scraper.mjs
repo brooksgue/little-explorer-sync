@@ -306,7 +306,76 @@ function curatedNYCImmersiveVenues() {
 // ---------------------------------------------------------------------------
 // 3. EXISTING MULTI-CITY VENUES (Jackson, San Francisco, Barcelona)
 // ---------------------------------------------------------------------------
+async function scrapeJacksonNaturalScienceMuseum() {
+  const url = "https://mmnsfoundation.org/special-exhibits";
+  const html = await fetchHTML(url);
 
+  const items = [
+    {
+      id: stableId("jan-mmns-aquarium-swamp"),
+      title: "MS Museum of Natural Science – 100,000-Gal Aquariums & Swamp Greenhouse",
+      city: "Jackson, MS",
+      neighborhood: "LeFleur's Bluff • 2148 Riverside Dr",
+      category: "Nature",
+      ageGroup: "All Ages",
+      schedule: "MON–FRI 8:00 AM – 5:00 PM • SAT 9:00 AM – 5:00 PM • SUN 1:00 PM – 5:00 PM",
+      montessoriNote:
+        "Observe 200+ living Mississippi aquatic species, massive fossil skeletons, and the 1,700-sq-ft indoor Swamp greenhouse.",
+      isUpcomingLocal: false,
+    },
+    {
+      id: stableId("jan-mmns-preschool-room"),
+      title: "MS Museum of Natural Science – Preschool Discovery Room & Treehouse",
+      city: "Jackson, MS",
+      neighborhood: "LeFleur's Bluff • 2148 Riverside Dr",
+      category: "Montessori",
+      ageGroup: "1–3 yrs",
+      schedule: "MON–SAT • INCLUDED WITH ADMISSION (UNDER 3 FREE)",
+      montessoriNote:
+        "Child-scaled exploration room featuring a giant indoor treehouse with slide, tactile animal pelts, and woodland nature murals.",
+      isUpcomingLocal: false,
+    },
+    {
+      id: stableId("jan-mmns-nature-trails"),
+      title: "MS Museum of Natural Science – LeFleur's Bluff Boardwalk & Trails",
+      city: "Jackson, MS",
+      neighborhood: "LeFleur's Bluff • 2148 Riverside Dr",
+      category: "Nature",
+      ageGroup: "3–5 yrs",
+      schedule: "DAILY • WEATHER PERMITTING",
+      montessoriNote:
+        "Quiet wooden boardwalks through cypress swamps and bluff woods—ideal for leaf-sorting and bird-call listening walks.",
+      isUpcomingLocal: false,
+    },
+  ];
+
+  if (!html) return items;
+
+  const $ = cheerio.load(html);
+  $("h2, h3, .entry-title").each((_, el) => {
+    const title = $(el).text().replace(/\s+/g, " ").trim();
+    if (
+      title.length > 6 &&
+      title.length < 95 &&
+      !/special exhibits|teachers|field trip|read more/i.test(title)
+    ) {
+      items.unshift({
+        id: stableId(`jan-mmns-exhibit-${title}`),
+        title: `MS Museum of Natural Science – ${title}`,
+        city: "Jackson, MS",
+        neighborhood: "LeFleur's Bluff • 2148 Riverside Dr",
+        category: "STEM",
+        ageGroup: "All Ages",
+        schedule: "MON–FRI 8 AM–5 PM • SAT 9 AM–5 PM • SUN 1 PM–5 PM",
+        montessoriNote:
+          "Rotating hands-on science exhibition at the Mississippi Museum of Natural Science in LeFleur's Bluff.",
+        isUpcomingLocal: true,
+      });
+    }
+  });
+
+  return items.slice(0, 5);
+}
 function existingMultiCityVenues() {
   return [
     {
@@ -357,22 +426,25 @@ function existingMultiCityVenues() {
 }
 
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
 // MAIN RUNNER
 // ---------------------------------------------------------------------------
 
 async function run() {
   console.log("Fetching Little Explorer feeds...");
 
-  const [cpEvents, guggenheim, amnh, cpZoo, momath, appleNYC] = await Promise.all([
+  const [cpEvents, guggenheim, amnh, cpZoo, momath, appleNYC, mmnsJackson] = await Promise.all([
     scrapeCentralParkNYCParks(),
     scrapeGuggenheimFamilies(),
     scrapeAMNH(),
     scrapeCentralParkZoo(),
     scrapeMoMath(),
     scrapeTodayAtAppleNYC(),
+    scrapeJacksonNaturalScienceMuseum(),
   ]);
 
   const allEvents = [
+    ...mmnsJackson,
     ...cpEvents,
     ...guggenheim,
     ...amnh,
