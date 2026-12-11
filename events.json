@@ -74,7 +74,7 @@
     "ageGroup": "1–3 yrs",
     "schedule": "SELECT MORNINGS • 9:30 AM – 10:30 AM",
     "montessoriNote": "Calm, stroller-friendly gallery exploration with tactile sensory prompts before crowds arrive.",
-    "isUpcomingLocal": true
+    "isUpcomingLocal": false
   },
   {
     "id": "248a8d01-8ef7-40ef-a48a-248a8d018ef7",
@@ -85,7 +85,7 @@
     "ageGroup": "3–5 yrs",
     "schedule": "WED–MON • DROP-IN SESSIONS",
     "montessoriNote": "Touch real fossils, examine specimens under microscopes, and build in a child-scaled explorer room.",
-    "isUpcomingLocal": true
+    "isUpcomingLocal": false
   },
   {
     "id": "1abeace5-1d86-45d7-aabe-1abeace51d86",
@@ -96,7 +96,7 @@
     "ageGroup": "1–3 yrs",
     "schedule": "DAILY • PENGUINS 10:40 AM & 2:30 PM • SEA LIONS 11:30 AM & 3:30 PM",
     "montessoriNote": "Compact, stroller-easy zoo loop with live keeper feedings and gentle goat/sheep encounters in the Children's Zoo.",
-    "isUpcomingLocal": true
+    "isUpcomingLocal": false
   },
   {
     "id": "66e9f81f-f480-4ce1-a6e9-66e9f81ff480",
@@ -107,7 +107,7 @@
     "ageGroup": "6+ yrs",
     "schedule": "DAILY 10:00 AM – 5:00 PM • FAMILY FRIDAYS 6:30 PM",
     "montessoriNote": "Square-wheeled tricycles, laser-light geometry, and tactile math puzzles that turn abstract numbers into physical play.",
-    "isUpcomingLocal": true
+    "isUpcomingLocal": false
   },
   {
     "id": "a0ee4b88-448c-4cee-a0ee-a0ee4b88448c",
@@ -151,7 +151,7 @@
     "ageGroup": "All Ages",
     "schedule": "THU–TUE • 12:00 PM – 7:00 PM",
     "montessoriNote": "Motion-reactive floor-to-ceiling digital projections where children's movements shape light, sound, and botanical visuals.",
-    "isUpcomingLocal": true
+    "isUpcomingLocal": false
   },
   {
     "id": "67983579-10bd-4ab9-a798-6798357910bd",
@@ -162,7 +162,7 @@
     "ageGroup": "All Ages",
     "schedule": "SUN–THU 10:00 AM – 8:00 PM • FRI–SAT 10:00 AM – 10:00 PM",
     "montessoriNote": "Fifteen responsive light, sound, and kinetic rooms—stroller accessible and captivating for curious toddlers through teens.",
-    "isUpcomingLocal": true
+    "isUpcomingLocal": false
   },
   {
     "id": "6ed301a9-96b4-43ab-aed3-6ed301a996b4",
@@ -173,7 +173,7 @@
     "ageGroup": "All Ages",
     "schedule": "DAILY • TIMED ENTRY",
     "montessoriNote": "Monumental kinetic inflatable sculptures and soft air-filled rooms designed for physical scale and wonder.",
-    "isUpcomingLocal": true
+    "isUpcomingLocal": false
   },
   {
     "id": "3fe06f92-5783-41f2-afe0-3fe06f925783",
@@ -184,7 +184,7 @@
     "ageGroup": "3–5 yrs",
     "schedule": "TUE–SUN • SHOWTIMES VARY",
     "montessoriNote": "Historic storybook marionette performances tucked inside an 1876 Swedish schoolhouse in Central Park.",
-    "isUpcomingLocal": true
+    "isUpcomingLocal": false
   },
   {
     "id": "c452fa6c-7880-44b9-a452-c452fa6c7880",
@@ -195,7 +195,7 @@
     "ageGroup": "1–3 yrs",
     "schedule": "WEEKDAYS • 10:15 AM & 11:15 AM (FREE)",
     "montessoriNote": "Free songs, movement, and picture-book circles across Manhattan branches—check NYPL Kids for your nearest library.",
-    "isUpcomingLocal": true
+    "isUpcomingLocal": false
   },
   {
     "id": "538ecef1-8daf-4b8a-a38e-538ecef18daf",
@@ -217,7 +217,7 @@
     "ageGroup": "3–5 yrs",
     "schedule": "TUE–SAT 9:00 AM – 5:00 PM • SUN 1:00 PM – 6:00 PM",
     "montessoriNote": "Self-directed water tables, healthy-living market, and outdoor climbing trails.",
-    "isUpcomingLocal": true
+    "isUpcomingLocal": false
   },
   {
     "id": "571c730d-4cd1-4805-a71c-571c730d4cd1",
