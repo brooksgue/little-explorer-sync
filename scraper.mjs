@@ -18,7 +18,7 @@ function stableId(seed) {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-a${hex.slice(1, 4)}-${hex.padEnd(12, "0").slice(0, 12)}`;
 }
 
-// Lightweight built-in HTML tag extractor (replaces cheerio so no npm install is needed)
+// Lightweight built-in HTML tag extractor (zero npm dependencies required)
 function extractTagTexts(html, tagPattern) {
   const regex = new RegExp(`<(${tagPattern})\\b[^>]*>([\\s\\S]*?)<\\/\\1>`, "gi");
   const matches = [];
@@ -182,7 +182,7 @@ async function scrapeGuggenheimFamilies() {
       ageGroup: "1–3 yrs",
       schedule: "SELECT MORNINGS • 9:30 AM – 10:30 AM",
       montessoriNote: "Calm, stroller-friendly gallery exploration with tactile sensory prompts before crowds arrive.",
-      isUpcomingLocal: true,
+      isUpcomingLocal: false,
     },
   ];
 }
@@ -200,7 +200,7 @@ async function scrapeAMNH() {
       ageGroup: "3–5 yrs",
       schedule: "WED–MON • DROP-IN SESSIONS",
       montessoriNote: "Touch real fossils, examine specimens under microscopes, and build in a child-scaled explorer room.",
-      isUpcomingLocal: true,
+      isUpcomingLocal: false,
     },
   ];
   if (!html) return items;
@@ -238,7 +238,7 @@ async function scrapeCentralParkZoo() {
       schedule: "DAILY • PENGUINS 10:40 AM & 2:30 PM • SEA LIONS 11:30 AM & 3:30 PM",
       montessoriNote:
         "Compact, stroller-easy zoo loop with live keeper feedings and gentle goat/sheep encounters in the Children's Zoo.",
-      isUpcomingLocal: true,
+      isUpcomingLocal: false,
     },
   ];
 }
@@ -256,7 +256,7 @@ async function scrapeMoMath() {
       schedule: "DAILY 10:00 AM – 5:00 PM • FAMILY FRIDAYS 6:30 PM",
       montessoriNote:
         "Square-wheeled tricycles, laser-light geometry, and tactile math puzzles that turn abstract numbers into physical play.",
-      isUpcomingLocal: true,
+      isUpcomingLocal: false,
     },
   ];
 }
@@ -308,7 +308,7 @@ async function scrapeTodayAtAppleNYC() {
 }
 
 // ---------------------------------------------------------------------------
-// 3. CURATED NYC IMMERSIVE & SENSORY STUDIOS (Always-On Venues)
+// 3. CURATED NYC IMMERSIVE & SENSORY STUDIOS (Anytime Field Guide)
 // ---------------------------------------------------------------------------
 
 function curatedNYCImmersiveVenues() {
@@ -346,7 +346,7 @@ function curatedNYCImmersiveVenues() {
       schedule: "THU–TUE • 12:00 PM – 7:00 PM",
       montessoriNote:
         "Motion-reactive floor-to-ceiling digital projections where children's movements shape light, sound, and botanical visuals.",
-      isUpcomingLocal: true,
+      isUpcomingLocal: false,
     },
     {
       id: stableId("nyc-mercer-labs"),
@@ -358,7 +358,7 @@ function curatedNYCImmersiveVenues() {
       schedule: "SUN–THU 10:00 AM – 8:00 PM • FRI–SAT 10:00 AM – 10:00 PM",
       montessoriNote:
         "Fifteen responsive light, sound, and kinetic rooms—stroller accessible and captivating for curious toddlers through teens.",
-      isUpcomingLocal: true,
+      isUpcomingLocal: false,
     },
     {
       id: stableId("nyc-balloon-museum"),
@@ -370,7 +370,7 @@ function curatedNYCImmersiveVenues() {
       schedule: "DAILY • TIMED ENTRY",
       montessoriNote:
         "Monumental kinetic inflatable sculptures and soft air-filled rooms designed for physical scale and wonder.",
-      isUpcomingLocal: true,
+      isUpcomingLocal: false,
     },
     {
       id: stableId("nyc-swedish-cottage-marionettes"),
@@ -382,7 +382,7 @@ function curatedNYCImmersiveVenues() {
       schedule: "TUE–SUN • SHOWTIMES VARY",
       montessoriNote:
         "Historic storybook marionette performances tucked inside an 1876 Swedish schoolhouse in Central Park.",
-      isUpcomingLocal: true,
+      isUpcomingLocal: false,
     },
     {
       id: stableId("nyc-nypl-kids-storytime"),
@@ -394,7 +394,7 @@ function curatedNYCImmersiveVenues() {
       schedule: "WEEKDAYS • 10:15 AM & 11:15 AM (FREE)",
       montessoriNote:
         "Free songs, movement, and picture-book circles across Manhattan branches—check NYPL Kids for your nearest library.",
-      isUpcomingLocal: true,
+      isUpcomingLocal: false,
     },
   ];
 }
@@ -425,7 +425,7 @@ function existingMultiCityVenues() {
       ageGroup: "3–5 yrs",
       schedule: "TUE–SAT 9:00 AM – 5:00 PM • SUN 1:00 PM – 6:00 PM",
       montessoriNote: "Self-directed water tables, healthy-living market, and outdoor climbing trails.",
-      isUpcomingLocal: true,
+      isUpcomingLocal: false,
     },
     {
       id: stableId("sfo-exploratorium"),
