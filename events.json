@@ -1,38 +1,5 @@
 [
   {
-    "id": "cc5f9b79-a227-4f32-ac5f-cc5f9b79a227",
-    "title": "MS Museum of Natural Science – dinosaurs around the world June 8, 2019 - january 5, 2020",
-    "city": "Jackson, MS",
-    "neighborhood": "LeFleur's Bluff • 2148 Riverside Dr",
-    "category": "STEM",
-    "ageGroup": "All Ages",
-    "schedule": "MON–FRI 8 AM–5 PM • SAT 9 AM–5 PM • SUN 1 PM–5 PM",
-    "montessoriNote": "Rotating hands-on science exhibition at the Mississippi Museum of Natural Science in LeFleur's Bluff.",
-    "isUpcomingLocal": true
-  },
-  {
-    "id": "e6e4c97a-18a5-4022-a6e4-e6e4c97a18a5",
-    "title": "MS Museum of Natural Science – the robot zoo January 18, 2020 - April 26, 2020",
-    "city": "Jackson, MS",
-    "neighborhood": "LeFleur's Bluff • 2148 Riverside Dr",
-    "category": "STEM",
-    "ageGroup": "All Ages",
-    "schedule": "MON–FRI 8 AM–5 PM • SAT 9 AM–5 PM • SUN 1 PM–5 PM",
-    "montessoriNote": "Rotating hands-on science exhibition at the Mississippi Museum of Natural Science in LeFleur's Bluff.",
-    "isUpcomingLocal": true
-  },
-  {
-    "id": "23bf0a11-0fd4-405f-a3bf-23bf0a110fd4",
-    "title": "MS Museum of Natural Science – Monster Fish: In Search of the Last River Giants Open NOW - April 11, 2021",
-    "city": "Jackson, MS",
-    "neighborhood": "LeFleur's Bluff • 2148 Riverside Dr",
-    "category": "STEM",
-    "ageGroup": "All Ages",
-    "schedule": "MON–FRI 8 AM–5 PM • SAT 9 AM–5 PM • SUN 1 PM–5 PM",
-    "montessoriNote": "Rotating hands-on science exhibition at the Mississippi Museum of Natural Science in LeFleur's Bluff.",
-    "isUpcomingLocal": true
-  },
-  {
     "id": "5bc16316-71d3-45db-abc1-5bc1631671d3",
     "title": "MS Museum of Natural Science – in our own backyard",
     "city": "Jackson, MS",
@@ -44,8 +11,8 @@
     "isUpcomingLocal": true
   },
   {
-    "id": "d3614925-02bf-4178-a361-d361492502bf",
-    "title": "MS Museum of Natural Science – WILD WEATHER MAY 29, 2021 - DECEMBER 31, 2021",
+    "id": "3b434588-df6a-4cd6-ab43-3b434588df6a",
+    "title": "MS Museum of Natural Science – More About the Exhibit",
     "city": "Jackson, MS",
     "neighborhood": "LeFleur's Bluff • 2148 Riverside Dr",
     "category": "STEM",
@@ -217,6 +184,61 @@
     "ageGroup": "3–5 yrs",
     "schedule": "TUE–SAT 9:00 AM – 5:00 PM • SUN 1:00 PM – 6:00 PM",
     "montessoriNote": "Self-directed water tables, healthy-living market, and outdoor climbing trails.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "5a8717cf-118f-415d-aa87-5a8717cf118f",
+    "title": "Louisiana Children’s Museum – Lagoon & River Lab",
+    "city": "New Orleans",
+    "neighborhood": "City Park • 15 Henry Thomas Dr",
+    "category": "Montessori",
+    "ageGroup": "All Ages",
+    "schedule": "TUE–SAT 9:30 AM – 4:30 PM • SUN 11:30 AM – 4:30 PM",
+    "montessoriNote": "Indoor/outdoor lagoon pavilion featuring a 100-foot Mississippi River water table, sensory literacy nooks, and edible gardens.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "870989fa-0c39-4bd2-a709-870989fa0c39",
+    "title": "New Orleans Jazz Museum – Interactive Sound & Balcony Sets",
+    "city": "New Orleans",
+    "neighborhood": "French Quarter • 400 Esplanade Ave",
+    "category": "Art & Culture",
+    "ageGroup": "All Ages",
+    "schedule": "TUE–SUN • 9:00 AM – 4:00 PM",
+    "montessoriNote": "Hands-on rhythm and instrument exhibits inside the Old U.S. Mint with relaxed daytime live jazz where kids can move freely.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "0b83c48a-49a6-47e9-ab83-0b83c48a49a6",
+    "title": "Besthoff Sculpture Garden & NOMA Lagoon Walk",
+    "city": "New Orleans",
+    "neighborhood": "City Park • 1 Collins Diboll Cir",
+    "category": "Art & Culture",
+    "ageGroup": "1–3 yrs",
+    "schedule": "DAILY • 10:00 AM – 5:00 PM (FREE)",
+    "montessoriNote": "Stroller-friendly paths winding under centuries-old live oaks with whimsical outdoor sculptures and lagoon turtles.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "3a285c70-6c63-46d9-aa28-3a285c706c63",
+    "title": "Audubon Aquarium & Insectarium – Touch Pools & Butterflies",
+    "city": "New Orleans",
+    "neighborhood": "Canal St / Riverfront • 1 Canal St",
+    "category": "Nature",
+    "ageGroup": "3–5 yrs",
+    "schedule": "DAILY • 10:00 AM – 5:00 PM",
+    "montessoriNote": "Gentle stingray touch pools, leafcutter ant observation tunnels, and an indoor Asian butterfly garden.",
+    "isUpcomingLocal": false
+  },
+  {
+    "id": "d25053a5-21bc-41dd-a250-d25053a521bc",
+    "title": "City Park Storyland & Vintage Carousel",
+    "city": "New Orleans",
+    "neighborhood": "City Park • 1 Palm Dr",
+    "category": "Montessori",
+    "ageGroup": "1–3 yrs",
+    "schedule": "TUE–SUN • 10:00 AM – 4:30 PM",
+    "montessoriNote": "Climbable storybook sculptures and a historic wooden flying-horses carousel shaded by Spanish moss.",
     "isUpcomingLocal": false
   },
   {
