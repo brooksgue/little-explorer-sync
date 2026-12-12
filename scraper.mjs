@@ -18,6 +18,14 @@ function stableId(seed) {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-a${hex.slice(1, 4)}-${hex.padEnd(12, "0").slice(0, 12)}`;
 }
 
+// Helper: skip archived exhibitions/events mentioning years prior to the current calendar year
+function containsPastYear(text) {
+  const currentYear = new Date().getFullYear();
+  const matches = text.match(/\b(20\d{2})\b/g);
+  if (!matches) return false;
+  return matches.some((y) => Number(y) < currentYear);
+}
+
 // Lightweight built-in HTML tag extractor (zero npm dependencies required)
 function extractTagTexts(html, tagPattern) {
   const regex = new RegExp(`<(${tagPattern})\\b[^>]*>([\\s\\S]*?)<\\/\\1>`, "gi");
@@ -105,6 +113,7 @@ async function scrapeJacksonNaturalScienceMuseum() {
     if (
       title.length > 6 &&
       title.length < 95 &&
+      !containsPastYear(title) &&
       !/special exhibits|teachers|field trip|read more|contact|visit/i.test(title)
     ) {
       items.unshift({
@@ -140,6 +149,7 @@ async function scrapeCentralParkNYCParks() {
     if (
       title.length > 8 &&
       title.length < 100 &&
+      !containsPastYear(title) &&
       !/events|filter|search|newsletter|parks|menu|follow/i.test(title)
     ) {
       results.push({
@@ -207,7 +217,11 @@ async function scrapeAMNH() {
 
   const headings = extractTagTexts(html, "h2|h3");
   for (const title of headings) {
-    if (/origami|family|storytime|butterfly|dino|kids/i.test(title) && title.length < 95) {
+    if (
+      /origami|family|storytime|butterfly|dino|kids/i.test(title) &&
+      title.length < 95 &&
+      !containsPastYear(title)
+    ) {
       items.push({
         id: stableId(`nyc-amnh-${title}`),
         title: `AMNH – ${title}`,
@@ -273,7 +287,7 @@ async function scrapeTodayAtAppleNYC() {
     if (!html) continue;
     const headings = extractTagTexts(html, "h3|a");
     for (const text of headings) {
-      if (/^Kids:|^Workshop: Draw/i.test(text) && text.length < 95) {
+      if (/^Kids:|^Workshop: Draw/i.test(text) && text.length < 95 && !containsPastYear(text)) {
         results.push({
           id: stableId(`nyc-apple-${entry.store}-${text}`),
           title: `Today at Apple – ${text}`,
@@ -400,7 +414,7 @@ function curatedNYCImmersiveVenues() {
 }
 
 // ---------------------------------------------------------------------------
-// 4. EXISTING MULTI-CITY VENUES (Jackson, San Francisco, Barcelona)
+// 4. EXISTING MULTI-CITY VENUES (Jackson, New Orleans, San Francisco, Barcelona, Philly, SLC)
 // ---------------------------------------------------------------------------
 
 function existingMultiCityVenues() {
@@ -426,6 +440,68 @@ function existingMultiCityVenues() {
       ageGroup: "3–5 yrs",
       schedule: "TUE–SAT 9:00 AM – 5:00 PM • SUN 1:00 PM – 6:00 PM",
       montessoriNote: "Self-directed water tables, healthy-living market, and outdoor climbing trails.",
+      isUpcomingLocal: false,
+    },
+
+    // New Orleans
+    {
+      id: stableId("msy-louisiana-childrens-museum"),
+      title: "Louisiana Children’s Museum – Lagoon & River Lab",
+      city: "New Orleans",
+      neighborhood: "City Park • 15 Henry Thomas Dr",
+      category: "Montessori",
+      ageGroup: "All Ages",
+      schedule: "TUE–SAT 9:30 AM – 4:30 PM • SUN 11:30 AM – 4:30 PM",
+      montessoriNote:
+        "Indoor/outdoor lagoon pavilion featuring a 100-foot Mississippi River water table, sensory literacy nooks, and edible gardens.",
+      isUpcomingLocal: false,
+    },
+    {
+      id: stableId("msy-jazz-museum"),
+      title: "New Orleans Jazz Museum – Interactive Sound & Balcony Sets",
+      city: "New Orleans",
+      neighborhood: "French Quarter • 400 Esplanade Ave",
+      category: "Art & Culture",
+      ageGroup: "All Ages",
+      schedule: "TUE–SUN • 9:00 AM – 4:00 PM",
+      montessoriNote:
+        "Hands-on rhythm and instrument exhibits inside the Old U.S. Mint with relaxed daytime live jazz where kids can move freely.",
+      isUpcomingLocal: false,
+    },
+    {
+      id: stableId("msy-besthoff-sculpture-garden"),
+      title: "Besthoff Sculpture Garden & NOMA Lagoon Walk",
+      city: "New Orleans",
+      neighborhood: "City Park • 1 Collins Diboll Cir",
+      category: "Art & Culture",
+      ageGroup: "1–3 yrs",
+      schedule: "DAILY • 10:00 AM – 5:00 PM (FREE)",
+      montessoriNote:
+        "Stroller-friendly paths winding under centuries-old live oaks with whimsical outdoor sculptures and lagoon turtles.",
+      isUpcomingLocal: false,
+    },
+    {
+      id: stableId("msy-audubon-aquarium"),
+      title: "Audubon Aquarium & Insectarium – Touch Pools & Butterflies",
+      city: "New Orleans",
+      neighborhood: "Canal St / Riverfront • 1 Canal St",
+      category: "Nature",
+      ageGroup: "3–5 yrs",
+      schedule: "DAILY • 10:00 AM – 5:00 PM",
+      montessoriNote:
+        "Gentle stingray touch pools, leafcutter ant observation tunnels, and an indoor Asian butterfly garden.",
+      isUpcomingLocal: false,
+    },
+    {
+      id: stableId("msy-storyland-carousel"),
+      title: "City Park Storyland & Vintage Carousel",
+      city: "New Orleans",
+      neighborhood: "City Park • 1 Palm Dr",
+      category: "Montessori",
+      ageGroup: "1–3 yrs",
+      schedule: "TUE–SUN • 10:00 AM – 4:30 PM",
+      montessoriNote:
+        "Climbable storybook sculptures and a historic wooden flying-horses carousel shaded by Spanish moss.",
       isUpcomingLocal: false,
     },
 
@@ -586,6 +662,7 @@ function existingMultiCityVenues() {
       montessoriNote: "Quiet tiled staircases, trickling water channels, and orange trees away from city traffic.",
       isUpcomingLocal: false,
     },
+
     // Philadelphia
     {
       id: stableId("phl-please-touch-museum"),
